@@ -1,8 +1,21 @@
 # 一步 · 极简待办（YiBu）
 
+[![CI](https://github.com/manlujun/YiBu/actions/workflows/ci.yml/badge.svg)](https://github.com/manlujun/YiBu/actions/workflows/ci.yml)
+
 一款本地优先、无广告的极简桌面待办与悬浮便签软件，采用 Electron + 原生 ES Modules 构建；支持 Windows / macOS / Linux。
 
 > 说明：当前版本聚焦纯本机功能，不包含云端账号、任务同步服务器、会员付费与安装包自动更新；多端与云同步规划见文末「范围与路线图」。
+
+## 构建与打包
+
+```bash
+npm run dist:dir     # 仅打包为目录（本地快速验证）
+npm run dist:win     # Windows NSIS 安装包
+npm run dist:mac     # macOS DMG（x64 + arm64，未签名）
+npm run dist:linux   # Linux AppImage
+```
+
+推送 `v*` 标签（如 `v1.0.1`）会触发 GitHub Actions 自动在三个平台打包，并把安装包发布到 GitHub Releases。打包配置见 `electron-builder.yml`。
 
 ## 快速开始
 
@@ -128,3 +141,7 @@ npm run smoke:yesterday   # 预置昨日数据验证「昨日未完成」横幅�
 本项目基于 [GPL-3.0-or-later](LICENSE) 发布：任何人可自由使用、修改、再分发，衍生作品须以相同协议开源；作为版权持有人，我们保留额外商业授权的可能。
 
 第三方依赖：xlsx（Apache-2.0）、Electron（MIT）、playwright-core（Apache-2.0），均与 GPL-3.0 兼容。
+
+## 参与贡献
+
+欢迎提交 Issue 与 PR！开发环境准备、代码结构约定、提交规范与 DCO 签名说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。

@@ -1,0 +1,56 @@
+# 一步（YiBu）打包配置：桌面端三平台构建
+# 本地验证：npx electron-builder --win --dir
+# 正式发布：CI 打 tag（v*）自动执行（见 .github/workflows/release.yml）
+appId: io.github.manlujun.yibu
+productName: YiBu
+directories:
+  output: dist
+  buildResources: assets
+
+# 复用 node_modules 内已下载的 Electron，避免构建时重复下载
+electronDist: node_modules/electron/dist
+
+files:
+  - main/**
+  - renderer/**
+  - shared/**
+  - packages/**
+  - assets/**
+  - "!**/*.md"
+  - "!**/tsconfig*"
+
+asar: false
+npmRebuild: false
+
+win:
+  icon: assets/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: YiBu-${version}-Setup.${ext}
+
+mac:
+  icon: assets/icon.png
+  category: public.app-category.productivity
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+dmg:
+  artifactName: YiBu-${version}-${arch}.${ext}
+
+linux:
+  icon: assets/icon.png
+  category: Utility
+  target:
+    - target: AppImage
+      arch:
+        - x64
+appImage:
+  artifactName: YiBu-${version}-${arch}.${ext}

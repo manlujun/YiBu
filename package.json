@@ -10,7 +10,13 @@
     "test": "node --test test/",
     "icons": "node scripts/gen-icons.js",
     "smoke": "node scripts/smoke.mjs",
-    "smoke:yesterday": "node scripts/smoke-yesterday.mjs"
+    "smoke:yesterday": "node scripts/smoke-yesterday.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:dir": "electron-builder --dir",
+    "smoke:packaged": "node scripts/smoke-packaged.mjs"
   },
   "author": "YiBu Contributors",
   "license": "GPL-3.0-or-later",
@@ -19,6 +25,7 @@
   },
   "devDependencies": {
     "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "playwright-core": "^1.56.0"
   },
   "engines": {
