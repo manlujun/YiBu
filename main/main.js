@@ -98,6 +98,15 @@ function main() {
     }
     for (const t of timers) clearInterval(t);
     timers = [];
+    // 主动销毁托盘图标，避免退出瞬间残留无法点击的"幽灵图标"
+    try {
+      if (tray) {
+        tray.destroy();
+        tray = null;
+      }
+    } catch (err) {
+      // 忽略
+    }
     try {
       globalShortcut.unregisterAll();
     } catch (err) {
