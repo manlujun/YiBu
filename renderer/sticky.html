@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/picker.css">
+  <link rel="stylesheet" href="./styles/sticky.css">
+  <title>一步 · 项目便签</title>
+</head>
+<body class="win-sticky">
+  <div class="sticky-shell" id="shell">
+    <canvas class="sticky-canvas" id="fx"></canvas>
+    <div class="sticky-head">
+      <div class="sticky-head-main">
+        <div class="sticky-title" id="title" title="双击修改项目名称"></div>
+        <div class="sticky-meta">
+          <span id="progressText">0/0</span>
+          <span class="sticky-progress-track"><span class="sticky-progress-fill" id="progressFill" style="width:0%"></span></span>
+          <span id="metaHint">全部勾完自动归档</span>
+        </div>
+      </div>
+      <div class="sticky-head-actions">
+        <button class="icon-btn sm" id="btnPin" title="置顶便签"></button>
+        <button class="icon-btn sm" id="btnClose" title="收起便签（不会删除项目）"></button>
+      </div>
+    </div>
+    <div class="sticky-note" id="note"></div>
+    <div class="sticky-list" id="list"></div>
+    <div class="sticky-add">
+      <input id="addInput" placeholder="添加子事项，回车保存…" maxlength="200" spellcheck="false">
+      <button id="addBtn">添加</button>
+    </div>
+    <div class="sticky-resize" id="resizeHandle" title="拖动调整便签大小"></div>
+  </div>
+  <script src="../shared/nlp.js"></script>
+  <script type="module" src="./js/sticky.js"></script>
+</body>
+</html>

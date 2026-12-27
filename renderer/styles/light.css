@@ -1,0 +1,130 @@
+/* 无焦点轻提示浮窗 */
+
+body.win-light {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.light-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 11px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(var(--theme-bg1), calc(var(--alpha) + 0.3)), rgba(var(--theme-bg2), calc(var(--alpha) + 0.2)));
+  backdrop-filter: blur(var(--blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--stroke-strong);
+  box-shadow: 0 16px 40px var(--shadow-color), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: slideInRight 0.2s ease;
+  overflow: hidden;
+}
+
+.light-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+
+.light-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--chip-bg);
+  color: var(--accent-bright);
+  flex: 0 0 auto;
+}
+
+.light-icon.pomo {
+  background: rgba(229, 83, 61, 0.18);
+  color: #ff8a65;
+}
+
+.light-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.light-kicker {
+  flex: 1 1 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.light-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.light-close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.light-close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.light-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.light-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.light-list {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  line-height: 1.5;
+  overflow: hidden;
+  flex: 0 1 auto;
+}
+
+.light-list div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.light-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  flex: 0 0 auto;
+}
+
+.light-actions .btn {
+  height: 27px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}

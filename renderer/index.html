@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/picker.css">
+  <title>一步-极简待办</title>
+</head>
+<body class="win-main">
+  <div class="app-shell" id="appShell">
+    <div class="resize-layer" id="resizeLayer" aria-hidden="true">
+      <div class="rh-item rh-n" data-resize="n"></div>
+      <div class="rh-item rh-s" data-resize="s"></div>
+      <div class="rh-item rh-e" data-resize="e"></div>
+      <div class="rh-item rh-w" data-resize="w"></div>
+      <div class="rh-item rh-nw" data-resize="nw"></div>
+      <div class="rh-item rh-ne" data-resize="ne"></div>
+      <div class="rh-item rh-se" data-resize="se"></div>
+      <div class="rh-item rh-sw" data-resize="sw"></div>
+    </div>
+
+    <header class="titlebar" id="titlebar">
+      <div class="brand">
+        <img class="brand-icon" src="/assets/icon-32.png" alt="">
+        <span>一步</span>
+      </div>
+      <div class="title-actions">
+        <button class="icon-btn" id="btnOrganize" title="一键智能整理（纯本机规则，不联网不上传）"></button>
+        <button class="icon-btn" id="btnSearch" title="全局搜索（Ctrl+F）"></button>
+        <button class="icon-btn" id="btnReview" title="每周回顾" hidden></button>
+        <button class="icon-btn" id="btnPin" title="置顶窗口"></button>
+        <button class="icon-btn" id="btnSettings" title="设置"></button>
+        <button class="icon-btn" id="btnMin" title="收成悬浮胶囊"></button>
+        <button class="icon-btn" id="btnClose" title="关闭"></button>
+      </div>
+    </header>
+
+    <div class="banner-slot" id="bannerSlot"></div>
+
+    <div class="tabs" role="tablist" aria-label="待办视图切换">
+      <button class="tab" data-tab="todo" role="tab" aria-selected="true">待办 <span class="tab-count" id="countTodo">0</span></button>
+      <button class="tab" data-tab="done" role="tab" aria-selected="false">已完成 <span class="tab-count" id="countDone">0</span></button>
+      <span class="tabs-spacer"></span>
+      <button class="icon-btn sm" id="btnAddMenu" title="新建待办 / 项目 / 分组"></button>
+    </div>
+
+    <main class="list-wrap">
+      <div class="list" id="list"></div>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="done-toolbar" id="doneToolbar" hidden>
+        <button class="toolbar-btn" id="btnTrash"></button>
+        <span class="spacer"></span>
+        <button class="toolbar-btn danger" id="btnClearDone">清空已完成</button>
+      </div>
+      <div class="composer-chips" id="composerChips"></div>
+      <div class="composer" id="composer">
+        <input class="composer-input" id="composerInput" maxlength="500" placeholder="+ 随手记点什么…" spellcheck="false" autocomplete="off">
+        <button class="composer-submit is-idle" id="composerSubmit">添加</button>
+      </div>
+      <div class="paste-bar" id="pasteBar" hidden></div>
+    </footer>
+
+    <div class="snackbar" id="snackbar" hidden></div>
+    <div class="toast-stack" id="toastStack"></div>
+    <div id="modalLayer"></div>
+  </div>
+
+  <script src="../shared/nlp.js"></script>
+  <script src="../shared/organize.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

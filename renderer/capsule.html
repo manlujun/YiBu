@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/capsule.css">
+  <title>一步 · 悬浮胶囊</title>
+</head>
+<body class="win-capsule">
+  <div class="capsule-wrap">
+    <div class="capsule-pill" id="pill">
+      <span class="capsule-badge" id="badge"></span>
+      <div class="capsule-text" id="pillText" title="点击打开主窗口">
+        <span>待办</span><span class="capsule-count" id="count">0</span><span class="capsule-sub" id="sub"></span>
+      </div>
+    </div>
+    <div class="capsule-preview">
+      <div class="capsule-preview-head">
+        <span id="previewTitle">一步 · 待办</span>
+        <button class="capsule-open" id="btnOpenTop">打开主窗口</button>
+      </div>
+      <div class="capsule-list" id="list"></div>
+      <div class="capsule-foot">
+        <button class="btn primary" id="btnOpen">打开一步</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/capsule.js"></script>
+</body>
+</html>

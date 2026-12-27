@@ -1,0 +1,26 @@
+{
+  "name": "@yibu/core",
+  "version": "1.0.0",
+  "description": "一步（YiBu）核心状态引擎与数据模型：action 校验、撤销栈、事件广播（纯 JS，零平台依赖，桌面 / 移动端共用）",
+  "main": "index.js",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manlujun/YiBu.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/manlujun/YiBu/issues"
+  },
+  "homepage": "https://github.com/manlujun/YiBu#readme",
+  "keywords": [
+    "yibu",
+    "todo",
+    "state-engine",
+    "offline-first",
+    "undo"
+  ],
+  "engines": {
+    "node": ">=17"
+  }
+}

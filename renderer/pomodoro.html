@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/pomodoro.css">
+  <title>一步 · 番茄钟</title>
+</head>
+<body class="win-pomodoro">
+  <div class="pomo-wrap">
+    <div class="pomo-pill" id="pill">
+      <div class="pomo-icon" id="pomoIcon"></div>
+      <div class="pomo-info">
+        <div class="pomo-time" id="time">25:00</div>
+        <div class="pomo-title" id="title"></div>
+      </div>
+      <div class="pomo-actions-pill" id="pillActions"></div>
+    </div>
+    <div class="pomo-panel">
+      <div class="pomo-panel-label" id="panelLabel">番茄专注中</div>
+      <div class="pomo-panel-title" id="panelTitle"></div>
+      <div class="pomo-progress"><div class="pomo-progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="pomo-panel-row">
+        <div class="pomo-panel-time" id="panelTime">25:00</div>
+        <div class="pomo-panel-actions">
+          <button class="btn ghost" id="btnGiveUp">放弃</button>
+          <button class="btn primary" id="btnDone">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/pomodoro.js"></script>
+</body>
+</html>

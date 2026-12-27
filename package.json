@@ -1,0 +1,35 @@
+{
+  "name": "yibu",
+  "productName": "一步-极简待办",
+  "version": "1.0.0",
+  "description": "一步（YiBu）· 极简待办：本地优先、无广告的 Windows / macOS / Linux 极简桌面待办与悬浮便签软件",
+  "main": "main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "icons": "node scripts/gen-icons.js",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:yesterday": "node scripts/smoke-yesterday.mjs"
+  },
+  "author": "YiBu Contributors",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "playwright-core": "^1.56.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manlujun/YiBu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manlujun/YiBu/issues"
+  },
+  "homepage": "https://github.com/manlujun/YiBu#readme"
+}

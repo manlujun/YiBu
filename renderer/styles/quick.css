@@ -1,0 +1,137 @@
+/* 快捷记录窗（Alt+Q / Option+Q） */
+
+body.win-quick {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.quick-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px 11px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(var(--theme-bg1), calc(var(--alpha) + 0.14)), rgba(var(--theme-bg2), var(--alpha)));
+  backdrop-filter: blur(var(--blur)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(155%);
+  border: 1px solid var(--stroke-strong);
+  box-shadow: 0 20px 46px var(--shadow-color), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: popIn 0.16s ease;
+  -webkit-app-region: drag;
+}
+
+.quick-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  -webkit-app-region: drag;
+}
+
+.quick-head img {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.quick-head .quick-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.quick-head .quick-hint {
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.quick-input {
+  width: 100%;
+  min-height: 34px;
+  max-height: 110px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  background: var(--input-bg);
+  border: 1px solid var(--stroke);
+  outline: none;
+  resize: none;
+  font-size: var(--fs);
+  line-height: 1.5;
+  color: var(--text);
+  -webkit-app-region: no-drag;
+  user-select: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.quick-input:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(79, 209, 139, 0.14);
+}
+
+.quick-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  -webkit-app-region: no-drag;
+}
+
+.quick-chips:empty {
+  display: none;
+}
+
+.quick-chips .chip {
+  height: 23px;
+}
+
+.quick-paste {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 12px;
+  -webkit-app-region: no-drag;
+}
+
+.quick-paste .paste-text {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.quick-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  -webkit-app-region: no-drag;
+}
+
+.quick-foot .kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  font-size: 0.94em;
+  margin: 0 1px;
+}
+
+.quick-error {
+  font-size: 11px;
+  color: var(--danger-text);
+}

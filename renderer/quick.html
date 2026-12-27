@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/picker.css">
+  <link rel="stylesheet" href="./styles/quick.css">
+  <title>一步 · 快捷记录</title>
+</head>
+<body class="win-quick">
+  <div class="quick-wrap" id="wrap">
+    <div class="quick-head">
+      <img src="/assets/icon-32.png" alt="">
+      <span class="quick-title">快捷记录</span>
+      <span class="quick-hint">想到什么，随手就记</span>
+    </div>
+    <textarea class="quick-input" id="input" rows="1" placeholder="例如：明天下午3点开会 / 30分钟后喝水…" spellcheck="false"></textarea>
+    <div class="quick-chips" id="chips"></div>
+    <div class="quick-paste" id="paste" hidden></div>
+    <div class="quick-foot">
+      <span><span class="kbd">Enter</span> 保存 · <span class="kbd">Alt</span>+<span class="kbd">Enter</span> 换行 · <span class="kbd">Esc</span> 收起</span>
+      <span class="quick-error" id="error"></span>
+    </div>
+  </div>
+  <script src="../shared/nlp.js"></script>
+  <script type="module" src="./js/quick.js"></script>
+</body>
+</html>
